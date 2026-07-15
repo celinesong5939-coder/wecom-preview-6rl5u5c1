@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="description" content="2026 年最新全平台跨境实操资料包。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="点击领取全平台跨境资料包" />
+    <meta property="og:description" content="全平台保姆级资料与避坑上路资料。" />
+    <meta property="og:image" content="assets/cross-border-guide-poster.jpg" />
+    <title>点击领取全平台跨境资料包</title>
+
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+        background: #fff;
+        color: #17191c;
+      }
+
+      * { box-sizing: border-box; }
+      html, body { width: 100%; min-height: 100%; margin: 0; }
+
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      main {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: 0 24px max(30px, env(safe-area-inset-bottom));
+      }
+
+      .security-note {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding-top: 22px;
+        color: #15a15c;
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1.5;
+        text-align: center;
+        opacity: 0;
+        animation: fade-in 280ms ease 250ms forwards;
+      }
+
+      .security-icon {
+        width: 16px;
+        height: 16px;
+        display: inline-grid;
+        flex: 0 0 16px;
+        place-items: center;
+        border-radius: 50%;
+        background: #15a15c;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .stage {
+        width: 100%;
+        display: grid;
+        place-items: center;
+        padding-bottom: 2vh;
+      }
+
+      .logo-track {
+        width: clamp(76px, 21vw, 88px);
+        aspect-ratio: 1;
+        transform: translate3d(calc(-50vw - 100%), 0, 0);
+        animation: slide-to-center 780ms cubic-bezier(0.22, 1, 0.36, 1) 180ms forwards;
+        will-change: transform;
+      }
+
+      .wechat-logo {
+        width: 100%;
+        height: 100%;
+        display: block;
+        border-radius: 50%;
+        box-shadow: 0 12px 28px rgba(7, 193, 96, 0.2);
+        animation: settle-bounce 300ms ease-out 960ms both;
+        will-change: transform;
+      }
+
+      .open-wecom {
+        width: 100%;
+        min-height: 54px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: #07c160;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-decoration: none;
+        opacity: 0;
+        transform: translateY(8px);
+        animation: button-in 300ms ease 620ms forwards;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .open-wecom:active { background: #079b4f; transform: scale(0.985); }
+      @keyframes fade-in { to { opacity: 1; } }
+      @keyframes button-in { to { opacity: 1; transform: translateY(0); } }
+      @keyframes slide-to-center {
+        from { transform: translate3d(calc(-50vw - 100%), 0, 0); }
+        to { transform: translate3d(0, 0, 0); }
+      }
+      @keyframes settle-bounce {
+        0% { transform: translate3d(0, 0, 0) scale(1); }
+        42% { transform: translate3d(0, -10px, 0) scale(1.015); }
+        72% { transform: translate3d(0, 3px, 0) scale(0.995); }
+        100% { transform: translate3d(0, 0, 0) scale(1); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .security-note, .open-wecom { opacity: 1; transform: none; animation: none; }
+        .logo-track { transform: none; animation: none; }
+        .wechat-logo { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="security-note">
+        <span class="security-icon" aria-hidden="true">✓</span>
+        <span id="security-text">本链接已通过 SSL 安全加密，请放心访问</span>
+      </div>
+
+      <div class="stage" aria-label="正在前往微信">
+        <div class="logo-track">
+          <img class="wechat-logo" src="assets/wechat-official-app-icon.jpg" alt="微信" width="512" height="512" />
+        </div>
+      </div>
+
+      <a class="open-wecom" href="https://work.weixin.qq.com/ca/cawcde3686c50b1602">点击前往微信</a>
+    </main>
+
+    <script>
+      const WECOM_URL = "https://work.weixin.qq.com/ca/cawcde3686c50b1602";
+
+      if (window.location.protocol !== "https:") {
+        document.querySelector("#security-text").textContent = "局域网演示页面";
+      }
+
+      window.setTimeout(() => {
+        window.location.assign(WECOM_URL);
+      }, 1360);
+    </script>
+  </body>
+</html>
